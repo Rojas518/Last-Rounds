@@ -2,7 +2,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class FlashlightController : MonoBehaviour
+public class FlashlightController : MonoBehaviour, IInteractable
 {
     [Header("Flashlight Settings")]
     [SerializeField] private GameObject flashlight;
@@ -10,7 +10,7 @@ public class FlashlightController : MonoBehaviour
     [SerializeField] private Transform holdPoint;
 
     [Header("Pickup Settings")]
-    [SerializeField] private float pickupDistance = 3f;
+    //[SerializeField] private float pickupDistance = 3f;
 
     private bool hasFlashlight = false;
 
@@ -32,7 +32,7 @@ public class FlashlightController : MonoBehaviour
         if (Keyboard.current.eKey.wasPressedThisFrame
             && !hasFlashlight)
         {
-            TryPickup();
+            Interact();
         }
 
         // F to toggle flashlight after pickup
@@ -43,7 +43,7 @@ public class FlashlightController : MonoBehaviour
         }
     }
 
-    void TryPickup()
+    public void Interact()
     {
         Debug.Log("E pressed - checking for flashlight");
 
@@ -54,24 +54,24 @@ public class FlashlightController : MonoBehaviour
         }
 
         // Shoot a ray from the center of the camera
-        if (Physics.Raycast(transform.position,
-                            transform.forward,
-                            out RaycastHit hit,
-                            pickupDistance))
-        {
-            Debug.Log("Looking at: " + hit.collider.name);
+        //if (Physics.Raycast(transform.position,
+        //                    transform.forward,
+        //                    out RaycastHit hit,
+        //                    pickupDistance))
+        //{
+        //    Debug.Log("Looking at: " + hit.collider.name);
 
             // Check if the object is our flashlight
-            if (hit.transform == flashlight.transform ||
-                hit.transform.IsChildOf(flashlight.transform))
-            {
-                PickupFlashlight();
-            }
-        }
-        else
-        {
-            Debug.Log("No object within pickup range");
-        }
+        //    if (hit.transform == flashlight.transform ||
+        //        hit.transform.IsChildOf(flashlight.transform))
+        //    {
+        PickupFlashlight();
+        //    }
+        //}
+        //else
+        //{
+        //    Debug.Log("No object within pickup range");
+        //}
     }
 
     void PickupFlashlight()

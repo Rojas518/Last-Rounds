@@ -7,8 +7,8 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float walkSpeed = 5.5f;
     [SerializeField] private float runSpeed = 9.0f;
 
-    [SerializeField] private float jumpForce = 8.0f;
-    [SerializeField] private float gravity = 20.0f;
+    //[SerializeField] private float jumpForce = 8.0f;
+    //[SerializeField] private float gravity = 20.0f;
 
     [SerializeField] private float lookSensitivity = 0.2f;
     [SerializeField] private float lookAngleLimit = 90f;
@@ -18,12 +18,12 @@ public class PlayerMovement : MonoBehaviour
 
     private InputAction moveInput;
     private InputAction runInput;
-    private InputAction jumpInput;
+    //private InputAction jumpInput;
 
     private float currentMoveSpeed = 0.0f;
     private Vector3 moveDirection = Vector3.zero;
     private float lookAngle = 0.0f;
-    private bool jumped = false;
+    //private bool jumped = false;
 
     private void Start()
     {
@@ -32,14 +32,14 @@ public class PlayerMovement : MonoBehaviour
 
         moveInput = InputSystem.actions.FindAction("Move");
         runInput = InputSystem.actions.FindAction("Sprint");
-        jumpInput = InputSystem.actions.FindAction("Jump");
+        //jumpInput = InputSystem.actions.FindAction("Jump");
 
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
 
         currentMoveSpeed = walkSpeed;
 
-        jumpInput.started += Jumped;
+        //jumpInput.started += Jumped;
     }
 
     private void Update()
@@ -47,8 +47,8 @@ public class PlayerMovement : MonoBehaviour
         Vector2 moveVector = moveInput.ReadValue<Vector2>();
         Vector2 mouseDelta = Mouse.current.delta.ReadValue();
 
-        if (!characterController.isGrounded)
-            jumped = false;
+        //if (!characterController.isGrounded)
+        //    jumped = false;
 
         currentMoveSpeed = runInput.IsPressed() ? runSpeed : walkSpeed;
 
@@ -68,8 +68,8 @@ public class PlayerMovement : MonoBehaviour
         moveDirection = (forward * newSpeed.x) + (right * newSpeed.y);
         moveDirection.y = oldY;
 
-        if (!characterController.isGrounded)
-            moveDirection.y -= gravity * Time.deltaTime;
+        //if (!characterController.isGrounded)
+        //    moveDirection.y -= gravity * Time.deltaTime;
 
         characterController.Move(moveDirection * Time.deltaTime);
     }
@@ -83,8 +83,8 @@ public class PlayerMovement : MonoBehaviour
         transform.rotation *= Quaternion.Euler(0, mouseDelta.x * lookSensitivity, 0);
     }
 
-    private void Jumped(InputAction.CallbackContext _)
-    {
-        jumped = true;
-    }
+    //private void Jumped(InputAction.CallbackContext _)
+    //{
+    //    jumped = true;
+    //}
 }

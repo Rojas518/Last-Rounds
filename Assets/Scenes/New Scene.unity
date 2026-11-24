@@ -623,7 +623,7 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: 11253aa0b8e0be943bbf62a56d9fd69a, type: 2}
     - target: {fileID: 919132149155446097, guid: ede6061605dcfab48a841b895f8bfc32, type: 3}
       propertyPath: m_Name
-      value: Sanitizer (2)
+      value: Cube
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: ede6061605dcfab48a841b895f8bfc32, type: 3}
       propertyPath: m_StaticEditorFlags
@@ -13675,6 +13675,21 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 205501667381895577, guid: 31ee24214ed94cb4f85d4c728dc40d81, type: 3}
   m_PrefabInstance: {fileID: 7450099739220076536}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &734623494
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 734623491}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 371542e440a004843ba38964293d7d13, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FlashlightController
+  flashlight: {fileID: 734623491}
+  flashlightLight: {fileID: 451029873}
+  holdPoint: {fileID: 1176517749}
 --- !u!1001 &742909210
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -18416,8 +18431,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
   walkSpeed: 1.5
   runSpeed: 4
-  jumpForce: 8
-  gravity: 20
   lookSensitivity: 0.2
   lookAngleLimit: 90
 --- !u!1 &952745285 stripped
@@ -19626,8 +19639,7 @@ GameObject:
   - component: {fileID: 1017903933}
   - component: {fileID: 1017903932}
   - component: {fileID: 1017903935}
-  - component: {fileID: 1017903936}
-  - component: {fileID: 1017903937}
+  - component: {fileID: 1017903938}
   m_Layer: 0
   m_Name: mainCamera
   m_TagString: MainCamera
@@ -19754,7 +19766,7 @@ MonoBehaviour:
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
   m_Version: 2
---- !u!114 &1017903936
+--- !u!114 &1017903938
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -19763,26 +19775,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 1017903931}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 371542e440a004843ba38964293d7d13, type: 3}
+  m_Script: {fileID: 11500000, guid: 86f9f86ee3940aa41a71e2508f868d2c, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FlashlightController
-  flashlight: {fileID: 734623491}
-  flashlightLight: {fileID: 451029873}
-  holdPoint: {fileID: 1176517749}
-  pickupDistance: 3
---- !u!114 &1017903937
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1017903931}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3dc56f1b265982a44a798066af70c485, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DoorInteractor
-  interactionDistance: 3
+  m_EditorClassIdentifier: Assembly-CSharp::Interactor
+  InteractorSource: {fileID: 1017903934}
+  InteractRange: 2
 --- !u!1 &1022703524
 GameObject:
   m_ObjectHideFlags: 0
@@ -41385,7 +41382,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 205501667381895577, guid: 31ee24214ed94cb4f85d4c728dc40d81, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 734623494}
   m_SourcePrefab: {fileID: 100100000, guid: 31ee24214ed94cb4f85d4c728dc40d81, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
