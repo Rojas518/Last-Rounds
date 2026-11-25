@@ -21,7 +21,7 @@ public class PlayerMovement : MonoBehaviour
     //private InputAction jumpInput;
 
     private float currentMoveSpeed = 0.0f;
-    private Vector3 moveDirection = Vector3.zero;
+    public Vector3 moveDirection = Vector3.zero;
     private float lookAngle = 0.0f;
     //private bool jumped = false;
 
